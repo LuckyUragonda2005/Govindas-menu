@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Menu QR card</title><style>
+body{background:#fff;color:#000;font-family:system-ui,sans-serif;text-align:center;margin:0;padding:16px}
+input{width:100%;max-width:420px;padding:10px;font-size:16px;border:2px solid #000}
+button{padding:10px 18px;margin:8px 4px;border:2px solid #000;background:#fff;color:#000;font-size:16px}
+canvas{display:block;margin:12px auto;width:100%;max-width:360px}
+@media print{.no{display:none}canvas{max-width:105mm}}
+</style></head><body>
+<div class="no"><p>Website address the QR code will open</p><input id="url" aria-label="Website address"><br>
+<button id="dl">Download PNG</button><button onclick="print()">Print</button><p id="warn"></p></div>
+<canvas id="c" width="1000" height="1400"></canvas>
+<script src="config.js"></script><script src="qr-lib.js"></script><script>
+const u=document.getElementById("url"),c=document.getElementById("c"),g=c.getContext("2d");
+u.value=CONFIG.SITE_URL||new URL("./",location.href).href;
+function make(t){for(let v=1;v<=20;v++){try{const q=new QRCode(v,QRLevel.M);q.addData(t);q.make();return q}catch(e){}}}
+function draw(){const t=u.value.trim(),q=make(t);
+document.getElementById("warn").textContent=/^https:\/\//.test(t)&&!/localhost|127\.0/.test(t)?"":"This is not a live address. Open qr.html on your Netlify site before printing.";
+g.fillStyle="#fff";g.fillRect(0,0,1000,1400);g.strokeStyle="#000";g.lineWidth=12;g.strokeRect(30,30,940,1340);
+g.fillStyle="#000";g.textAlign="center";g.font="bold 90px system-ui,sans-serif";g.fillText("GOVINDA's",500,170);
+g.font="bold 60px system-ui,sans-serif";g.fillText("SNACKS COUNTER",500,260);g.fillText("Scan to see our menu",500,1220);
+g.font="30px system-ui,sans-serif";g.fillText(t,500,1310,880);
+if(!q)return;const n=q.getModuleCount(),s=Math.floor(760/(n+8)),o=500-n*s/2;
+for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))g.fillRect(o+x*s,720-n*s/2+y*s,s,s)}
+u.oninput=draw;draw();
+document.getElementById("dl").onclick=()=>{const a=document.createElement("a");a.download="govinda-menu-qr.png";a.href=c.toDataURL();a.click()};
+</script></body></html>

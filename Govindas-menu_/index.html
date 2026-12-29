@@ -1,0 +1,133 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GOVINDA's SNACKS COUNTER | Menu</title><style>
+*{box-sizing:border-box;margin:0}body{background:#fff;color:#000;font-family:system-ui,sans-serif}
+#welcome{position:fixed;inset:0;background:#fff;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;text-align:center}
+#welcome img{width:220px;height:220px;border-radius:50%;object-fit:cover;border:3px solid #000;animation:pop .8s ease-out,float 2s .8s ease-in-out infinite}
+h1{font-size:1.5rem}.bar{width:220px;height:12px;border:2px solid #000;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:#000;animation:load 4.5s linear forwards}
+@keyframes pop{from{transform:scale(.3);opacity:0}}@keyframes float{50%{transform:translateY(-8px)}}@keyframes load{from{width:0}to{width:100%}}
+@media(prefers-reduced-motion:reduce){#welcome img{animation:none}}
+header{padding:12px 16px 0;text-align:center}header img{width:100%;max-width:380px;border:2px solid #000;border-radius:12px}
+nav{position:sticky;top:0;background:#fff;border-bottom:2px solid #000;padding:10px 12px;z-index:2}
+input{width:100%;padding:12px 16px;font-size:16px;border:2px solid #000;border-radius:30px;background:#fff;color:#000}
+#cats{display:flex;gap:8px;overflow-x:auto;padding-top:10px}
+button{white-space:nowrap;padding:8px 14px;border:1.5px solid #000;border-radius:20px;background:#fff;color:#000;font-size:14px}
+button.on{background:#000;color:#fff}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:12px;max-width:1300px;margin:auto}
+@media(min-width:700px){main{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(min-width:1100px){main{grid-template-columns:repeat(4,minmax(0,1fr))}}
+article{border:1.5px solid #000;border-radius:14px;overflow:hidden}
+.ph{aspect-ratio:4/3;border-bottom:1.5px solid #000;display:flex;align-items:center;justify-content:center;font-size:13px;text-align:center}
+.ph img{width:100%;height:100%;object-fit:cover}.info{padding:10px}h2{font-size:15px;overflow-wrap:anywhere}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-weight:700}
+.mark{width:16px;height:16px;border:2px solid #087a2f;display:grid;place-items:center}.mark:after{content:"";width:8px;height:8px;border-radius:50%;background:#087a2f}
+.nv{border-color:#a11}.nv:after{background:#a11}
+.off .ph,.off h2,.off .row{opacity:.35}.tag{display:block;margin-top:6px;font-size:13px;font-weight:700;border:1.5px solid #000;text-align:center}
+.empty{grid-column:1/-1;text-align:center;padding:40px 10px}
+footer{text-align:center;padding:20px;border-top:2px solid #000}a{color:#000}#note{font-size:12px;margin-top:8px}
+
+html{scroll-behavior:smooth}body{-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:1300px;margin:auto;padding:12px}
+header img{width:auto;max-width:68%;height:62px;object-fit:cover;border:1px solid #000;border-radius:14px}
+.call{border:1.5px solid #000;border-radius:30px;padding:11px 18px;font-weight:700;text-decoration:none;background:#000;color:#fff}
+nav{border-bottom:1px solid #000;padding:10px max(12px,calc(50% - 638px))}
+input{border-width:1.5px;border-radius:14px;padding:13px 16px}
+#cats{scrollbar-width:none;scroll-behavior:smooth}#cats::-webkit-scrollbar{display:none}
+button{font-weight:600;padding:10px 16px;min-height:42px;cursor:pointer}
+main{gap:12px;padding:4px 12px 28px}
+main h3{grid-column:1/-1;font-size:1.3rem;margin:20px 0 0;scroll-margin-top:130px}
+article{border:1px solid #000;border-radius:18px;background:#fff;cursor:pointer;display:flex;flex-direction:column;transition:transform .15s}
+article:active{transform:scale(.97)}@media(hover:hover){article:hover{transform:translateY(-4px);box-shadow:0 6px 0 #000}}
+.ph{aspect-ratio:1/1;border:0;flex-direction:column;gap:6px;overflow:hidden}
+.ph.no:before{content:"🍽️";font-size:34px}
+.info{padding:10px 12px 12px;border-top:1px solid #000;flex:1;display:flex;flex-direction:column;justify-content:space-between}
+h2{font-size:15px;line-height:1.3}.row{font-size:18px}
+dialog{border:1.5px solid #000;border-radius:22px;padding:0;width:min(440px,94vw);margin:auto;color:#000;background:#fff}
+dialog::backdrop{background:rgba(0,0,0,.6)}dialog .info{gap:6px;padding:16px}dialog h2{font-size:22px}
+dialog button{width:calc(100% - 32px);margin:0 16px 16px;background:#000;color:#fff}
+@media(max-width:699px){dialog{margin-bottom:8px}}
+
+#welcome{display:block;padding:0;text-align:left;overflow:hidden;transition:opacity .4s,transform .4s}
+#welcome.out{opacity:0;transform:translateY(-30px)}
+.hero{height:56vh;overflow:hidden;display:flex;justify-content:center;animation:drop .9s cubic-bezier(.2,.9,.3,1.2)}
+#welcome .hero img{width:auto;max-width:100%;height:100%;border:0;border-radius:0;object-fit:contain;animation:zoom 3.6s ease-out forwards}
+.txt{max-width:440px;margin:auto;padding:16px 28px}.txt>*{animation:up .7s both;margin-bottom:10px}
+.hey{font-size:clamp(44px,13vw,64px);font-weight:900;line-height:1;color:#f7b500;animation-delay:.3s!important}
+.txt h1{animation-delay:.6s}.txt p:not(.hey){animation-delay:.8s}.bar{width:100%;height:8px;margin-top:14px}
+#welcome .bar i{animation-duration:3.2s;background:#f7b500}
+@keyframes drop{from{transform:translateY(-100%)}}@keyframes zoom{from{transform:scale(1.15) rotate(-4deg)}}@keyframes up{from{opacity:0;transform:translateY(30px)}}
+header img{height:52px;border:0}nav{border:0;box-shadow:0 4px 12px #0000000f}
+input{border-color:#ddd;background:#f6f6f6}
+#cats button{display:flex;align-items:center;gap:8px;border-color:#ddd;border-radius:10px;padding:5px 14px 5px 6px}
+#cats button.on{border-color:#000}
+.thumb{width:34px;height:34px;border-radius:8px;object-fit:cover;background:#fff;display:grid;place-items:center;font-size:21px}
+#banners{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;max-width:1300px;margin:auto;padding:14px 12px 0;scrollbar-width:none}
+#banners[hidden]{display:none}
+.ban{flex:0 0 100%;scroll-snap-align:start;background:#000;color:#fff;border-radius:18px;display:flex;align-items:center;justify-content:space-between;height:170px;overflow:hidden}
+@media(min-width:900px){.ban{flex-basis:calc(50% - 6px)}}
+.ban div{padding:18px}.ban b{display:block;font-size:22px;margin-bottom:8px}.ban a{color:#fff;font-weight:600}
+.ban img{width:42%;height:100%;object-fit:cover}
+article{border-color:#e4e4e4;box-shadow:0 2px 10px #0000000d}.info{border-color:#eee}
+.ok{font-size:13px;font-weight:600;color:#087a2f;margin-top:6px}
+.tag{border-color:#a11;color:#a11;border-radius:8px;padding:3px}
+.empty b{display:block;font-size:72px;margin-bottom:10px}.empty button{margin-top:16px;background:#000;color:#fff}
+@media(prefers-reduced-motion:reduce){#welcome *{animation:none!important}}
+</style></head><body>
+<div id="welcome"><div class="hero"><img id="wimg" src="photos/welcome.jpg" alt="South Indian food"></div>
+<div class="txt"><p class="hey">Hey!<br>Foodie 🌶️</p><h1>Welcome to GOVINDA's SNACKS COUNTER</h1><p>Let's find your favourite food.</p><div class="bar"><i></i></div></div></div>
+<header><img src="photos/logo.png" alt="GOVINDA's SNACKS COUNTER"><a class="call" id="top">📞 Call</a></header>
+<nav><input id="q" type="search" placeholder="Search dishes" aria-label="Search dishes"><div id="cats"></div></nav>
+<section id="banners" aria-label="Offers"></section>
+<main id="list"><p class="empty">Loading menu…</p></main>
+<footer><p>Call for orders: <a id="tel"></a><br>We take party orders!</p><p id="note"></p></footer>
+<dialog id="big"></dialog>
+<script src="config.js"></script><script>
+const $=id=>document.getElementById(id);let dishes=[],cat="All";
+setTimeout(()=>{$("welcome").classList.add("out");setTimeout(()=>$("welcome").remove(),400)},3200);
+$("tel").textContent=CONFIG.PHONE;$("tel").href=$("top").href="tel:"+CONFIG.PHONE;
+function csv(t){const out=[];let r=[],c="",q=false;for(let i=0;i<t.length;i++){const x=t[i];
+if(q){if(x=='"'){if(t[i+1]=='"'){c+='"';i++}else q=false}else c+=x}
+else if(x=='"')q=true;else if(x==","){r.push(c);c=""}else if(x=="\n"){r.push(c);out.push(r);r=[];c=""}else if(x!="\r")c+=x}
+r.push(c);out.push(r);return out}
+function parse(t){const [h,...rows]=csv(t.replace(/^\uFEFF/,""));const k=h.map(s=>s.trim().toLowerCase());
+const col=n=>k.findIndex(s=>s.startsWith(n));const i=["dish","category","price","type","available","photo"].map(col);
+if(i[0]<0||i[1]<0||i[2]<0)throw Error("columns");
+const d=rows.map(r=>{const [name,category,price,type,av,photo]=i.map(n=>(r[n]||"").trim());return{name,category,price,type,av,photo}}).filter(x=>x.category&&(x.name||x.photo));
+if(!d.length)throw Error("empty");return d}
+const src=p=>!p?"":/^https:\/\//i.test(p)?p:"photos/"+encodeURIComponent(p);
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e};
+const soon=b=>{b.classList.add("no");b.replaceChildren("Photo coming soon")};
+$("big").onclick=e=>{if(e.target==$("big")||e.target.tagName=="BUTTON")$("big").close()};
+function show(){const q=$("q").value.trim().toLowerCase();
+const f=dishes.filter(d=>q?d.name.toLowerCase().includes(q):cat=="All"||d.category==cat);
+$("list").replaceChildren(...f.map(d=>{const off=/^n/i.test(d.av),a=el("article",off?"off":""),p=el("div","ph"),b=el("div","info"),row=el("div","row");
+if(d.photo){const m=el("img");m.loading="lazy";m.referrerPolicy="no-referrer";m.alt=d.name;m.onerror=()=>soon(p);m.src=src(d.photo);p.append(m)}else soon(p);
+const nv=/non/i.test(d.type),mark=el("span",nv?"mark nv":"mark");mark.title=nv?"Non-veg":"Veg";
+row.append(el("span","","₹"+d.price.replace(/[₹\s]/g,"")),mark);b.append(el("h2","",d.name),row);
+b.append(off?el("span","tag","Not available"):el("span","ok","● Available"));a.append(p,b);a.tabIndex=0;
+a.onclick=()=>{const c=a.cloneNode(true),im=c.querySelector("img");$("big").className=a.className;$("big").replaceChildren(...c.childNodes,el("button","","Close"));if(im)im.onerror=()=>soon(im.parentNode);$("big").showModal()};
+a.onkeydown=e=>{if(e.key=="Enter")a.click()};a.dataset.cat=d.category;return a}));
+let last;for(const a of[...$("list").children]){if(a.dataset.cat!=last){last=a.dataset.cat;a.before(el("h3","",last))}}
+if(!f.length){const p=el("div","empty"),btn=el("button","","See full menu");btn.onclick=()=>{$("q").value="";cat="All";chips();show()};
+p.append(el("b","","🔍🍽️"),el("h2","",q?"Sorry, “"+$("q").value.trim()+"” is not available":"No dishes here yet"),btn);$("list").append(p)}
+$("banners").hidden=!!q||cat!="All"}
+const icons={Snacks:"🥟",Chaat:"🥗",Sundry:"🧁","South Indian":"🥞",Burger:"🍔","French Fries":"🍟",Pizza:"🍕",Sandwich:"🥪",Sweet:"🍬","Pav Bhaji":"🍛",Milkshake:"🥤",Beverages:"🍹"};
+const pic=c=>(dishes.find(d=>(c=="All"||d.category==c)&&d.photo)||{}).photo;
+function thumb(n){const e=el("span","thumb",icons[n]||"🍽️"),p=n!="All"&&pic(n);if(p){const i=el("img","thumb");i.alt="";i.referrerPolicy="no-referrer";i.onerror=()=>i.replaceWith(e);i.src=src(p);return i}return e}
+function chips(){const names=["All",...new Set(dishes.map(d=>d.category))];if(!names.includes(cat))cat="All";
+$("cats").replaceChildren(...names.map(n=>{const b=el("button",n==cat?"on":"");b.append(thumb(n),n);b.onclick=()=>{cat=n;$("q").value="";[...$("cats").children].forEach(c=>c.className=c==b?"on":"");show();scrollTo(0,0)};return b}))}
+function banners(){$("banners").replaceChildren(...[["We take party orders!","Call now","Milkshake","shake.jpg"],["Sweet cravings?","Gulab Jamun, Jalebi & more","Sweet","gulabjamun.jpg"],["Hot South Indian","Dosa, Uttappa & Vada","South Indian","vada.jpg"]].map(([t,s,c,f])=>{
+const d=el("div","ban"),x=el("div"),l=el("a","",s+" →"),i=el("img");l.href="tel:"+CONFIG.PHONE;if(s!="Call now"){l.href="#";l.onclick=e=>{e.preventDefault();const b=[...$("cats").children].find(b=>b.textContent.endsWith(c));if(b)b.click()}}
+x.append(el("b","",t),l);i.alt="";i.referrerPolicy="no-referrer";i.onerror=()=>{i.onerror=null;i.src="photos/"+f};i.src=src(pic(c)||f);d.append(x,i);return d}))}
+setInterval(()=>{const b=$("banners");if(!b.firstChild)return;const end=b.scrollLeft+b.clientWidth>=b.scrollWidth-20;b.scrollTo({left:end?0:b.scrollLeft+b.firstChild.offsetWidth+12,behavior:"smooth"})},3500);
+function start(all){const w=all.find(d=>d.category.toLowerCase()=="welcome");
+if(w&&w.photo&&$("wimg")){const i=new Image();i.onload=()=>{if($("wimg"))$("wimg").src=i.src};i.src=src(w.photo)}
+dishes=all.filter(d=>d.category.toLowerCase()!="welcome"&&d.name);
+chips();banners();
+show()}
+$("q").oninput=show;
+const get=async u=>{const r=await fetch(u,{cache:"no-store",signal:AbortSignal.timeout(8000)});if(!r.ok)throw Error(r.status);return parse(await r.text())};
+async function load(){try{start(await get(CONFIG.SHEET_CSV_URL));$("note").textContent=""}
+catch(e){if(dishes.length)return;try{start(await get("menu.csv"));$("note").textContent="Showing the saved menu (Google Sheet not connected)."}
+catch(x){$("list").replaceChildren(el("p","empty","Menu could not load. Please refresh."))}}}
+load();document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});
+</script></body></html>
