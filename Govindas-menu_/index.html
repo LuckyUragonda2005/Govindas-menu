@@ -1,131 +1,111 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>GOVINDA's SNACKS COUNTER | Menu</title><style>
-*{box-sizing:border-box;margin:0}body{background:#fff;color:#000;font-family:system-ui,sans-serif}
-header{padding:12px 16px 0;text-align:center}header img{width:100%;max-width:380px;border:2px solid #000;border-radius:12px}
-nav{position:sticky;top:0;background:#fff;border-bottom:2px solid #000;padding:10px 12px;z-index:2}
-input{width:100%;padding:12px 16px;font-size:16px;border:2px solid #000;border-radius:30px;background:#fff;color:#000}
-#cats{display:flex;gap:8px;overflow-x:auto;padding-top:10px}
-button{white-space:nowrap;padding:8px 14px;border:1.5px solid #000;border-radius:20px;background:#fff;color:#000;font-size:14px}
-button.on{background:#000;color:#fff}
-main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:12px;max-width:1300px;margin:auto}
-@media(min-width:700px){main{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(min-width:1100px){main{grid-template-columns:repeat(4,minmax(0,1fr))}}
-article{border:1.5px solid #000;border-radius:14px;overflow:hidden}
-.ph{aspect-ratio:4/3;border-bottom:1.5px solid #000;display:flex;align-items:center;justify-content:center;font-size:13px;text-align:center}
-.ph img{width:100%;height:100%;object-fit:cover}.info{padding:10px}h2{font-size:15px;overflow-wrap:anywhere}
-.row{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-weight:700}
-.mark{width:16px;height:16px;border:2px solid #087a2f;display:grid;place-items:center}.mark:after{content:"";width:8px;height:8px;border-radius:50%;background:#087a2f}
-.nv{border-color:#a11}.nv:after{background:#a11}
-.off .ph,.off h2,.off .row{opacity:.35}.tag{display:block;margin-top:6px;font-size:13px;font-weight:700;border:1.5px solid #000;text-align:center}
-.empty{grid-column:1/-1;text-align:center;padding:40px 10px}
-footer{text-align:center;padding:20px;border-top:2px solid #000}a{color:#000}#note{font-size:12px;margin-top:8px}
-
-html{scroll-behavior:smooth}body{-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
-header{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:1300px;margin:auto;padding:12px}
-header img{width:auto;max-width:68%;height:62px;object-fit:cover;border:1px solid #000;border-radius:14px}
-.call{border:1.5px solid #000;border-radius:30px;padding:11px 18px;font-weight:700;text-decoration:none;background:#000;color:#fff}
-nav{border-bottom:1px solid #000;padding:10px max(12px,calc(50% - 638px))}
-input{border-width:1.5px;border-radius:14px;padding:13px 16px}
-#cats{scrollbar-width:none;scroll-behavior:smooth}#cats::-webkit-scrollbar{display:none}
-button{font-weight:600;padding:10px 16px;min-height:42px;cursor:pointer}
-main{gap:12px;padding:4px 12px 28px}
-main h3{grid-column:1/-1;font-size:1.3rem;margin:20px 0 0;scroll-margin-top:130px}
-article{border:1px solid #000;border-radius:18px;background:#fff;cursor:pointer;display:flex;flex-direction:column;transition:transform .15s}
-article:active{transform:scale(.97)}@media(hover:hover){article:hover{transform:translateY(-4px);box-shadow:0 6px 0 #000}}
-.ph{aspect-ratio:1/1;border:0;flex-direction:column;gap:6px;overflow:hidden}
-.ph.no:before{content:"🍽️";font-size:34px}
-.info{padding:10px 12px 12px;border-top:1px solid #000;flex:1;display:flex;flex-direction:column;justify-content:space-between}
-h2{font-size:15px;line-height:1.3}.row{font-size:18px}
-dialog{border:1.5px solid #000;border-radius:22px;padding:0;width:min(440px,94vw);margin:auto;color:#000;background:#fff}
-dialog::backdrop{background:rgba(0,0,0,.6)}dialog .info{gap:6px;padding:16px}dialog h2{font-size:22px}
-dialog button{width:calc(100% - 32px);margin:0 16px 16px;background:#000;color:#fff}
-@media(max-width:699px){dialog{margin-bottom:8px}}
-
-/* Welcome video */
-#welcome{position:fixed;inset:0;z-index:9;background:#fdd44a;transition:opacity .4s}
-#welcome.out{opacity:0;pointer-events:none}
-#welcome video{display:block;width:100%;height:100%;object-fit:cover}
-#go{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(5vh + env(safe-area-inset-bottom));background:#8c161c;color:#fff;border:0;border-radius:40px;padding:14px 36px;font-size:18px}
-body:has(#welcome){overflow:hidden}
-
-header img{height:52px;border:0}nav{border:0;box-shadow:0 4px 12px #0000000f}
-input{border-color:#ddd;background:#f6f6f6}
-#cats button{display:flex;align-items:center;gap:8px;border-color:#ddd;border-radius:10px;padding:5px 14px 5px 6px}
-#cats button.on{border-color:#000}
-.thumb{width:34px;height:34px;border-radius:8px;object-fit:cover;background:#fff;display:grid;place-items:center;font-size:21px}
-#banners{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;max-width:1300px;margin:auto;padding:14px 12px 0;scrollbar-width:none}
+<meta name="theme-color" content="#8c161c"><title>GOVINDA's SNACKS COUNTER | Menu</title><style>
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+:root{--red:#8c161c;--sun:#fdd44a;--ink:#24150f;--bg:#f6f4f1;--line:#e9e4de}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,sans-serif;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+header{background:var(--red);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 16px 14px;display:flex;align-items:center;gap:12px}
+header img{height:52px;max-width:62%;object-fit:contain;background:#fff;border-radius:12px;padding:3px}
+header small{font-size:13px;margin-left:auto;text-align:right}
+.bar{position:sticky;top:0;z-index:3;background:var(--red);padding:calc(4px + env(safe-area-inset-top)) 16px 14px;border-radius:0 0 22px 22px}
+input{width:100%;font-size:16px;padding:13px 18px;border:0;border-radius:14px;background:#fff}
+.wrap{max-width:1100px;margin:auto}
+#cats{display:flex;gap:12px;overflow-x:auto;padding:16px 16px 4px;scrollbar-width:none}
+#cats button{flex:0 0 68px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;line-height:1.2}
+.thumb{width:64px;height:64px;border-radius:50%;object-fit:cover;background:#fff;display:grid;place-items:center;font-size:30px;border:3px solid #fff}
+#cats .on{font-weight:700;color:var(--red)}#cats .on .thumb{border-color:var(--sun);box-shadow:0 0 0 2px var(--red)}
+#banners{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 16px 0;scrollbar-width:none}
 #banners[hidden]{display:none}
-.ban{flex:0 0 100%;scroll-snap-align:start;background:#000;color:#fff;border-radius:18px;display:flex;align-items:center;justify-content:space-between;height:170px;overflow:hidden}
-@media(min-width:900px){.ban{flex-basis:calc(50% - 6px)}}
-.ban div{padding:18px}.ban b{display:block;font-size:22px;margin-bottom:8px}.ban a{color:#fff;font-weight:600}
-.ban img{width:42%;height:100%;object-fit:cover}
-article{border-color:#e4e4e4;box-shadow:0 2px 10px #0000000d}.info{border-color:#eee}
-.ok{font-size:13px;font-weight:600;color:#087a2f;margin-top:6px}
-.tag{border-color:#a11;color:#a11;border-radius:8px;padding:3px}
-.empty b{display:block;font-size:72px;margin-bottom:10px}.empty button{margin-top:16px;background:#000;color:#fff}
+.ban{flex:0 0 100%;scroll-snap-align:start;display:flex;height:150px;border-radius:20px;overflow:hidden;background:var(--sun)}
+.ban div{flex:1;padding:18px}.ban b{display:block;font-size:20px;line-height:1.2;margin-bottom:12px}
+.ban a{display:inline-block;background:var(--red);color:#fff;text-decoration:none;font-size:13px;font-weight:700;padding:8px 14px;border-radius:20px}
+.ban img{width:42%;object-fit:cover}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px;padding:0 16px 20px}
+h3{grid-column:1/-1;font-size:20px;margin-top:22px}
+article{display:flex;gap:14px;background:#fff;border-radius:18px;padding:12px;cursor:pointer}
+article:active{transform:scale(.98)}
+.info{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}h2{font-size:16px;line-height:1.3;overflow-wrap:anywhere}
+.price{font-size:17px;font-weight:700}
+.ph{width:108px;height:108px;flex:none;border-radius:14px;overflow:hidden;background:var(--bg);display:grid;place-items:center;font-size:12px;text-align:center}
+.ph img{width:100%;height:100%;object-fit:cover}
+.mark{width:15px;height:15px;border:2px solid #087a2f;border-radius:3px;display:grid;place-items:center}
+.mark:after{content:"";width:7px;height:7px;border-radius:50%;background:#087a2f}.nv{border-color:#a11}.nv:after{background:#a11}
+.off{opacity:.45}.tag{font-size:13px;font-weight:700;color:#a11}
+.empty{grid-column:1/-1;text-align:center;padding:48px 10px}
+footer{text-align:center;padding:16px;font-size:14px;line-height:1.7}footer a{color:var(--red);font-weight:700}#note{font-size:12px}
+.tabs{position:fixed;bottom:0;left:0;right:0;z-index:4;display:flex;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabs button{flex:1;padding:9px;font-size:12px;font-weight:600}.tabs span{display:block;font-size:22px}
+dialog{border:0;padding:0 0 16px;width:min(460px,100%);max-width:100%;max-height:90vh;margin:auto auto 0;border-radius:26px 26px 0 0;color:var(--ink)}
+dialog::backdrop{background:#0009}
+dialog .ph{width:100%;height:auto;aspect-ratio:4/3;border-radius:0}dialog .info{padding:18px}dialog h2{font-size:23px}
+#close{display:block;width:calc(100% - 32px);margin:auto;padding:14px;border-radius:14px;background:var(--red);color:#fff;font-weight:700}
+#welcome{position:fixed;inset:0;z-index:9;background:var(--sun);transition:opacity .4s}
+#welcome.out{opacity:0;pointer-events:none}#welcome video{width:100%;height:100%;object-fit:cover}
+body:has(#welcome){overflow:hidden}
 </style></head><body>
-<div id="welcome"><video id="wv" autoplay muted playsinline preload="auto"></video><button id="go" type="button">View menu</button></div>
-<header><img src="photos/logo.png" alt="GOVINDA's SNACKS COUNTER"><a class="call" id="top">📞 Call</a></header>
-<nav><input id="q" type="search" placeholder="Search dishes" aria-label="Search dishes"><div id="cats"></div></nav>
-<section id="banners" aria-label="Offers"></section>
+<div id="welcome"><video id="wv" autoplay muted playsinline preload="auto"></video></div>
+<header class="wrap"><img src="photos/logo.png" alt="GOVINDA's SNACKS COUNTER"><small>We take<br>party orders</small></header>
+<div class="bar wrap"><input id="q" type="search" placeholder="Search dishes" aria-label="Search dishes"></div>
+<div class="wrap"><div id="cats"></div><section id="banners" aria-label="Offers"></section>
 <main id="list"><p class="empty">Loading menu…</p></main>
-<footer><p>Call for orders: <a id="tel"></a><br>We take party orders!</p><p id="note"></p></footer>
+<footer><p>Phone orders: <a id="tel"></a></p><p id="note"></p></footer></div>
+<div class="tabs"><button id="home"><span>🏠</span>Home</button><button id="find"><span>🔍</span>Search</button><button id="menu"><span>📋</span>Menu</button></div>
 <dialog id="big"></dialog>
 <script>
-// Welcome video: closes when it ends or when "View menu" is tapped
+// Welcome video closes by itself
 (function(){
-const box=document.getElementById("welcome"),v=document.getElementById("wv"),wide=matchMedia("(orientation: landscape)");
-let done=false;
+const box=document.getElementById("welcome"),v=document.getElementById("wv");let done=false;
 function close(){if(done)return;done=true;box.classList.add("out");setTimeout(()=>box.remove(),400)}
-function play(name){v.poster=name+".jpg";v.src=name+".mp4";v.muted=true;v.play().catch(()=>setTimeout(close,4000))}
+function play(n){v.poster=n+".jpg";v.src=n+".mp4";v.muted=true;v.play().catch(()=>setTimeout(close,4000))}
 function fit(){if(v.videoWidth)v.style.objectFit=(innerWidth/innerHeight)/(v.videoWidth/v.videoHeight)>1.25?"contain":"cover"}
 v.onloadedmetadata=fit;addEventListener("resize",fit);
 v.onerror=()=>{if(v.src.includes("welcome-tablet"))play("welcome-mobile");else setTimeout(close,3000)};
-v.onended=close;document.getElementById("go").onclick=close;
-setTimeout(close,12000); // safety: never leave anyone stuck on a slow network
-play(wide.matches?"welcome-tablet":"welcome-mobile");
+v.onended=close;setTimeout(close,12000);
+play(matchMedia("(orientation: landscape)").matches?"welcome-tablet":"welcome-mobile");
 })();
 </script>
 <script src="config.js"></script><script>
 const $=id=>document.getElementById(id);let dishes=[],cat="All";
-$("tel").textContent=CONFIG.PHONE;$("tel").href=$("top").href="tel:"+CONFIG.PHONE;
+$("tel").textContent=CONFIG.PHONE;$("tel").href="tel:"+CONFIG.PHONE;
 function csv(t){const out=[];let r=[],c="",q=false;for(let i=0;i<t.length;i++){const x=t[i];
 if(q){if(x=='"'){if(t[i+1]=='"'){c+='"';i++}else q=false}else c+=x}
 else if(x=='"')q=true;else if(x==","){r.push(c);c=""}else if(x=="\n"){r.push(c);out.push(r);r=[];c=""}else if(x!="\r")c+=x}
 r.push(c);out.push(r);return out}
 function parse(t){const [h,...rows]=csv(t.replace(/^\uFEFF/,""));const k=h.map(s=>s.trim().toLowerCase());
-const col=n=>k.findIndex(s=>s.startsWith(n));const i=["dish","category","price","type","available","photo"].map(col);
+const i=["dish","category","price","type","available","photo"].map(n=>k.findIndex(s=>s.startsWith(n)));
 if(i[0]<0||i[1]<0||i[2]<0)throw Error("columns");
 const d=rows.map(r=>{const [name,category,price,type,av,photo]=i.map(n=>(r[n]||"").trim());return{name,category,price,type,av,photo}}).filter(x=>x.category&&(x.name||x.photo));
 if(!d.length)throw Error("empty");return d}
 const src=p=>!p?"":/^https:\/\//i.test(p)?p:"photos/"+encodeURIComponent(p);
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e};
-const soon=b=>{b.classList.add("no");b.replaceChildren("Photo coming soon")};
-$("big").onclick=e=>{if(e.target==$("big")||e.target.tagName=="BUTTON")$("big").close()};
-function show(){const q=$("q").value.trim().toLowerCase();
+const img=(url,alt,fail)=>{const m=el("img");m.alt=alt;m.referrerPolicy="no-referrer";m.loading="lazy";m.onerror=()=>fail(m);m.src=url;return m};
+const soon=b=>b.replaceChildren("Photo coming soon");
+function card(d,big){const off=/^n/i.test(d.av),a=el(big?"div":"article",off?"off":""),p=el("div","ph"),b=el("div","info");
+if(d.photo)p.append(img(src(d.photo),d.name,()=>soon(p)));else soon(p);
+const mark=el("span",/non/i.test(d.type)?"mark nv":"mark");mark.title=/non/i.test(d.type)?"Non-veg":"Veg";
+b.append(mark,el("h2","",d.name),el("span","price","₹"+d.price.replace(/[₹\s]/g,"")));if(off)b.append(el("span","tag","Not available"));
+if(big)a.append(p,b);else{a.append(b,p);a.tabIndex=0;a.onclick=()=>open(d);a.onkeydown=e=>{if(e.key=="Enter")open(d)}}return a}
+function open(d){const x=el("button","","Close");x.id="close";x.onclick=()=>$("big").close();$("big").replaceChildren(card(d,true),x);$("big").showModal()}
+$("big").onclick=e=>{if(e.target==$("big"))$("big").close()};
+function show(){const raw=$("q").value.trim(),q=raw.toLowerCase();
 const f=dishes.filter(d=>q?d.name.toLowerCase().includes(q):cat=="All"||d.category==cat);
-$("list").replaceChildren(...f.map(d=>{const off=/^n/i.test(d.av),a=el("article",off?"off":""),p=el("div","ph"),b=el("div","info"),row=el("div","row");
-if(d.photo){const m=el("img");m.loading="lazy";m.referrerPolicy="no-referrer";m.alt=d.name;m.onerror=()=>soon(p);m.src=src(d.photo);p.append(m)}else soon(p);
-const nv=/non/i.test(d.type),mark=el("span",nv?"mark nv":"mark");mark.title=nv?"Non-veg":"Veg";
-row.append(el("span","","₹"+d.price.replace(/[₹\s]/g,"")),mark);b.append(el("h2","",d.name),row);
-b.append(off?el("span","tag","Not available"):el("span","ok","● Available"));a.append(p,b);a.tabIndex=0;
-a.onclick=()=>{const c=a.cloneNode(true),im=c.querySelector("img");$("big").className=a.className;$("big").replaceChildren(...c.childNodes,el("button","","Close"));if(im)im.onerror=()=>soon(im.parentNode);$("big").showModal()};
-a.onkeydown=e=>{if(e.key=="Enter")a.click()};a.dataset.cat=d.category;return a}));
-let last;for(const a of[...$("list").children]){if(a.dataset.cat!=last){last=a.dataset.cat;a.before(el("h3","",last))}}
-if(!f.length){const p=el("div","empty"),btn=el("button","","See full menu");btn.onclick=()=>{$("q").value="";cat="All";chips();show()};
-p.append(el("b","","🔍🍽️"),el("h2","",q?"Sorry, “"+$("q").value.trim()+"” is not available":"No dishes here yet"),btn);$("list").append(p)}
-$("banners").hidden=!!q||cat!="All"}
-const icons={Snacks:"🥟",Chaat:"🥗",Sundry:"🧁","South Indian":"🥞",Burger:"🍔","French Fries":"🍟",Pizza:"🍕",Sandwich:"🥪",Sweet:"🍬","Pav Bhaji":"🍛",Milkshake:"🥤",Beverages:"🍹"};
-const pic=c=>(dishes.find(d=>(c=="All"||d.category==c)&&d.photo)||{}).photo;
-function thumb(n){const e=el("span","thumb",icons[n]||"🍽️"),p=n!="All"&&pic(n);if(p){const i=el("img","thumb");i.alt="";i.referrerPolicy="no-referrer";i.onerror=()=>i.replaceWith(e);i.src=src(p);return i}return e}
+const out=[];for(const c of new Set(f.map(d=>d.category)))out.push(el("h3","",c),...f.filter(d=>d.category==c).map(d=>card(d)));
+if(!f.length){const p=el("div","empty");p.append(el("h2","",q?"Sorry, “"+raw+"” is not available":"No dishes here yet"));out.push(p)}
+$("list").replaceChildren(...out);$("banners").hidden=!!q||cat!="All"}
+const icons={All:"🍽️",Snacks:"🥟",Chaat:"🥗",Sundry:"🧁","South Indian":"🥞",Burger:"🍔","French Fries":"🍟",Pizza:"🍕",Sandwich:"🥪",Sweet:"🍬","Pav Bhaji":"🍛",Milkshake:"🥤",Beverages:"🍹"};
+const pic=c=>(dishes.find(d=>d.category==c&&d.photo)||{}).photo;
+function thumb(n){const e=el("span","thumb",icons[n]||"🍽️"),p=pic(n);if(!p)return e;const i=img(src(p),"",m=>m.replaceWith(e));i.className="thumb";return i}
+function pick(n){cat=n;$("q").value="";chips();show();scrollTo(0,0)}
 function chips(){const names=["All",...new Set(dishes.map(d=>d.category))];if(!names.includes(cat))cat="All";
-$("cats").replaceChildren(...names.map(n=>{const b=el("button",n==cat?"on":"");b.append(thumb(n),n);b.onclick=()=>{cat=n;$("q").value="";[...$("cats").children].forEach(c=>c.className=c==b?"on":"");show();scrollTo(0,0)};return b}))}
-function banners(){$("banners").replaceChildren(...[["We take party orders!","Call now","Milkshake","shake.jpg"],["Sweet cravings?","Gulab Jamun, Jalebi & more","Sweet","gulabjamun.jpg"],["Hot South Indian","Dosa, Uttappa & Vada","South Indian","vada.jpg"]].map(([t,s,c,f])=>{
-const d=el("div","ban"),x=el("div"),l=el("a","",s+" →"),i=el("img");l.href="tel:"+CONFIG.PHONE;if(s!="Call now"){l.href="#";l.onclick=e=>{e.preventDefault();const b=[...$("cats").children].find(b=>b.textContent.endsWith(c));if(b)b.click()}}
-x.append(el("b","",t),l);i.alt="";i.referrerPolicy="no-referrer";i.onerror=()=>{i.onerror=null;i.src="photos/"+f};i.src=src(pic(c)||f);d.append(x,i);return d}))}
-setInterval(()=>{const b=$("banners");if(!b.firstChild)return;const end=b.scrollLeft+b.clientWidth>=b.scrollWidth-20;b.scrollTo({left:end?0:b.scrollLeft+b.firstChild.offsetWidth+12,behavior:"smooth"})},3500);
-function start(all){dishes=all.filter(d=>d.category.toLowerCase()!="welcome"&&d.name);
-chips();banners();
-show()}
+const x=$("cats").scrollLeft;$("cats").replaceChildren(...names.map(n=>{const b=el("button",n==cat?"on":"");b.append(thumb(n),n);b.onclick=()=>pick(n);return b}));$("cats").scrollLeft=x}
+function banners(){$("banners").replaceChildren(...[["We take party orders!",CONFIG.PHONE,"Milkshake","shake.jpg"],["Sweet cravings?","See sweets","Sweet","gulabjamun.jpg"],["Hot South Indian","See dosas","South Indian","vada.jpg"]].map(([t,s,c,f],n)=>{
+const d=el("div","ban"),x=el("div"),l=el("a","",s);l.href=n?"#":"tel:"+CONFIG.PHONE;if(n)l.onclick=e=>{e.preventDefault();pick(c)};
+x.append(el("b","",t),l);d.append(x,img(src(pic(c)||f),"",m=>{m.onerror=null;m.src="photos/"+f}));return d}))}
+$("home").onclick=()=>pick("All");
+$("find").onclick=()=>{scrollTo(0,0);$("q").focus()};
+$("menu").onclick=()=>$("cats").scrollIntoView({behavior:"smooth",block:"center"});
+setInterval(()=>{const b=$("banners");if(!b.firstChild||b.hidden)return;const end=b.scrollLeft+b.clientWidth>=b.scrollWidth-20;b.scrollTo({left:end?0:b.scrollLeft+b.firstChild.offsetWidth+12,behavior:"smooth"})},3500);
+function start(all){dishes=all.filter(d=>d.category.toLowerCase()!="welcome"&&d.name);chips();banners();show()}
 $("q").oninput=show;
 const get=async u=>{const r=await fetch(u,{cache:"no-store",signal:AbortSignal.timeout(8000)});if(!r.ok)throw Error(r.status);return parse(await r.text())};
 async function load(){try{start(await get(CONFIG.SHEET_CSV_URL));$("note").textContent=""}
