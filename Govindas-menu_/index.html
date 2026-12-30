@@ -1,12 +1,6 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>GOVINDA's SNACKS COUNTER | Menu</title><style>
 *{box-sizing:border-box;margin:0}body{background:#fff;color:#000;font-family:system-ui,sans-serif}
-#welcome{position:fixed;inset:0;background:#fff;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;text-align:center}
-#welcome img{width:220px;height:220px;border-radius:50%;object-fit:cover;border:3px solid #000;animation:pop .8s ease-out,float 2s .8s ease-in-out infinite}
-h1{font-size:1.5rem}.bar{width:220px;height:12px;border:2px solid #000;border-radius:9px;overflow:hidden}
-.bar i{display:block;height:100%;background:#000;animation:load 4.5s linear forwards}
-@keyframes pop{from{transform:scale(.3);opacity:0}}@keyframes float{50%{transform:translateY(-8px)}}@keyframes load{from{width:0}to{width:100%}}
-@media(prefers-reduced-motion:reduce){#welcome img{animation:none}}
 header{padding:12px 16px 0;text-align:center}header img{width:100%;max-width:380px;border:2px solid #000;border-radius:12px}
 nav{position:sticky;top:0;background:#fff;border-bottom:2px solid #000;padding:10px 12px;z-index:2}
 input{width:100%;padding:12px 16px;font-size:16px;border:2px solid #000;border-radius:30px;background:#fff;color:#000}
@@ -46,15 +40,13 @@ dialog::backdrop{background:rgba(0,0,0,.6)}dialog .info{gap:6px;padding:16px}dia
 dialog button{width:calc(100% - 32px);margin:0 16px 16px;background:#000;color:#fff}
 @media(max-width:699px){dialog{margin-bottom:8px}}
 
-#welcome{display:block;padding:0;text-align:left;overflow:hidden;transition:opacity .4s,transform .4s}
-#welcome.out{opacity:0;transform:translateY(-30px)}
-.hero{height:56vh;overflow:hidden;display:flex;justify-content:center;animation:drop .9s cubic-bezier(.2,.9,.3,1.2)}
-#welcome .hero img{width:auto;max-width:100%;height:100%;border:0;border-radius:0;object-fit:contain;animation:zoom 3.6s ease-out forwards}
-.txt{max-width:440px;margin:auto;padding:16px 28px}.txt>*{animation:up .7s both;margin-bottom:10px}
-.hey{font-size:clamp(44px,13vw,64px);font-weight:900;line-height:1;color:#f7b500;animation-delay:.3s!important}
-.txt h1{animation-delay:.6s}.txt p:not(.hey){animation-delay:.8s}.bar{width:100%;height:8px;margin-top:14px}
-#welcome .bar i{animation-duration:3.2s;background:#f7b500}
-@keyframes drop{from{transform:translateY(-100%)}}@keyframes zoom{from{transform:scale(1.15) rotate(-4deg)}}@keyframes up{from{opacity:0;transform:translateY(30px)}}
+/* Welcome video */
+#welcome{position:fixed;inset:0;z-index:9;background:#fdd44a;transition:opacity .4s}
+#welcome.out{opacity:0;pointer-events:none}
+#welcome video{display:block;width:100%;height:100%;object-fit:cover}
+#go{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(5vh + env(safe-area-inset-bottom));background:#8c161c;color:#fff;border:0;border-radius:40px;padding:14px 36px;font-size:18px}
+body:has(#welcome){overflow:hidden}
+
 header img{height:52px;border:0}nav{border:0;box-shadow:0 4px 12px #0000000f}
 input{border-color:#ddd;background:#f6f6f6}
 #cats button{display:flex;align-items:center;gap:8px;border-color:#ddd;border-radius:10px;padding:5px 14px 5px 6px}
@@ -70,19 +62,31 @@ article{border-color:#e4e4e4;box-shadow:0 2px 10px #0000000d}.info{border-color:
 .ok{font-size:13px;font-weight:600;color:#087a2f;margin-top:6px}
 .tag{border-color:#a11;color:#a11;border-radius:8px;padding:3px}
 .empty b{display:block;font-size:72px;margin-bottom:10px}.empty button{margin-top:16px;background:#000;color:#fff}
-@media(prefers-reduced-motion:reduce){#welcome *{animation:none!important}}
 </style></head><body>
-<div id="welcome"><div class="hero"><img id="wimg" src="photos/welcome.jpg" alt="South Indian food"></div>
-<div class="txt"><p class="hey">Hey!<br>Foodie 🌶️</p><h1>Welcome to GOVINDA's SNACKS COUNTER</h1><p>Let's find your favourite food.</p><div class="bar"><i></i></div></div></div>
+<div id="welcome"><video id="wv" autoplay muted playsinline preload="auto"></video><button id="go" type="button">View menu</button></div>
 <header><img src="photos/logo.png" alt="GOVINDA's SNACKS COUNTER"><a class="call" id="top">📞 Call</a></header>
 <nav><input id="q" type="search" placeholder="Search dishes" aria-label="Search dishes"><div id="cats"></div></nav>
 <section id="banners" aria-label="Offers"></section>
 <main id="list"><p class="empty">Loading menu…</p></main>
 <footer><p>Call for orders: <a id="tel"></a><br>We take party orders!</p><p id="note"></p></footer>
 <dialog id="big"></dialog>
+<script>
+// Welcome video: closes when it ends or when "View menu" is tapped
+(function(){
+const box=document.getElementById("welcome"),v=document.getElementById("wv"),wide=matchMedia("(orientation: landscape)");
+let done=false;
+function close(){if(done)return;done=true;box.classList.add("out");setTimeout(()=>box.remove(),400)}
+function play(name){v.poster=name+".jpg";v.src=name+".mp4";v.muted=true;v.play().catch(()=>setTimeout(close,4000))}
+function fit(){if(v.videoWidth)v.style.objectFit=(innerWidth/innerHeight)/(v.videoWidth/v.videoHeight)>1.25?"contain":"cover"}
+v.onloadedmetadata=fit;addEventListener("resize",fit);
+v.onerror=()=>{if(v.src.includes("welcome-tablet"))play("welcome-mobile");else setTimeout(close,3000)};
+v.onended=close;document.getElementById("go").onclick=close;
+setTimeout(close,12000); // safety: never leave anyone stuck on a slow network
+play(wide.matches?"welcome-tablet":"welcome-mobile");
+})();
+</script>
 <script src="config.js"></script><script>
 const $=id=>document.getElementById(id);let dishes=[],cat="All";
-setTimeout(()=>{$("welcome").classList.add("out");setTimeout(()=>$("welcome").remove(),400)},3200);
 $("tel").textContent=CONFIG.PHONE;$("tel").href=$("top").href="tel:"+CONFIG.PHONE;
 function csv(t){const out=[];let r=[],c="",q=false;for(let i=0;i<t.length;i++){const x=t[i];
 if(q){if(x=='"'){if(t[i+1]=='"'){c+='"';i++}else q=false}else c+=x}
@@ -119,9 +123,7 @@ function banners(){$("banners").replaceChildren(...[["We take party orders!","Ca
 const d=el("div","ban"),x=el("div"),l=el("a","",s+" →"),i=el("img");l.href="tel:"+CONFIG.PHONE;if(s!="Call now"){l.href="#";l.onclick=e=>{e.preventDefault();const b=[...$("cats").children].find(b=>b.textContent.endsWith(c));if(b)b.click()}}
 x.append(el("b","",t),l);i.alt="";i.referrerPolicy="no-referrer";i.onerror=()=>{i.onerror=null;i.src="photos/"+f};i.src=src(pic(c)||f);d.append(x,i);return d}))}
 setInterval(()=>{const b=$("banners");if(!b.firstChild)return;const end=b.scrollLeft+b.clientWidth>=b.scrollWidth-20;b.scrollTo({left:end?0:b.scrollLeft+b.firstChild.offsetWidth+12,behavior:"smooth"})},3500);
-function start(all){const w=all.find(d=>d.category.toLowerCase()=="welcome");
-if(w&&w.photo&&$("wimg")){const i=new Image();i.onload=()=>{if($("wimg"))$("wimg").src=i.src};i.src=src(w.photo)}
-dishes=all.filter(d=>d.category.toLowerCase()!="welcome"&&d.name);
+function start(all){dishes=all.filter(d=>d.category.toLowerCase()!="welcome"&&d.name);
 chips();banners();
 show()}
 $("q").oninput=show;
