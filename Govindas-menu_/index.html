@@ -113,7 +113,7 @@ header h1{min-width:0}header img{flex:none}@media(max-width:400px){header{gap:8p
 <section id="hero" class="wrap">
 <div><h2>Every bite<i>with blessings.</i></h2><p>Snacks, chaat, South Indian, pizza, sweets and more.</p>
 <div class="btns"><a href="#menu">View menu</a><a id="call">Call to order</a></div></div>
-<img id="heroimg" src="photos/shake.jpg" alt="">
+<img id="heroimg" src="photos/banner1.jpg" alt="">
 </section>
 <div class="bar wrap" id="menu"><div class="search">
 <input id="q" type="search" placeholder="Search for dishes" aria-label="Search dishes" autocomplete="off">
@@ -175,7 +175,7 @@ function thumb(n){const e=el("span","thumb",icons[n]||"🍽️"),p=pic(n);if(!p)
 function pick(n){cat=n;$("q").value="";chips();show();$("menu").scrollIntoView()}
 function chips(){const names=["All",...new Set(dishes.map(d=>d.category))];if(!names.includes(cat))cat="All";
 const x=$("cats").scrollLeft;$("cats").replaceChildren(...names.map(n=>{const b=el("button",n==cat?"on":"");b.append(thumb(n),n,el("small","",count(dishes.filter(d=>n=="All"||d.category==n).length)));b.onclick=()=>pick(n);return b}));$("cats").scrollLeft=x}
-function hero(){const d=dishes.find(d=>d.photo);if(!d)return;const h=$("heroimg");h.onerror=()=>{h.onerror=null;h.src="photos/shake.jpg"};h.src=src(d.photo)}
+function hero(){}
 function banners(){const list=[["We take party orders!","Call now","","banner1.jpg"],["Sweet cravings?","See sweets","Sweet","banner2.jpg"],["Hot South Indian","See dishes","South Indian","banner3.jpg"]];
 $("banners").replaceChildren(...list.map(([t,label,c,f],n)=>{const d=el("div","ban"),x=el("div"),b=el("button","",label);
 b.onclick=()=>{if(c)pick(c);else location.href="tel:"+CONFIG.PHONE};x.append(el("b","",t),b);
